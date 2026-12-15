@@ -3,33 +3,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Filmizle Demo</title>
+    <meta name="theme-color" content="#090b10">
+    <meta name="description" content="Filmizle'de yeni favori filmini keşfet.">
+    <title>Filmizle — Bu akşam ne izlesek?</title>
+    <link rel="preconnect" href="https://images.unsplash.com">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <h1>Filmizle - Film İzleme Sitesi Demo</h1>
-        <p>Bu demo, Filmizle projesinin nasıl bir site olabileceğini gösterir.</p>
+    <header class="site-header">
+        <a class="brand" href="#top" aria-label="Filmizle ana sayfa"><span class="brand-mark">F</span>filmizle<span class="brand-dot">.</span></a>
+        <nav class="main-nav" aria-label="Ana menü">
+            <a class="active" href="#top">Keşfet</a><a href="#filmler">Filmler</a><a href="#trendler">Trendler</a>
+        </nav>
+        <a class="profile-link" href="#filmler"><span class="profile-icon">✦</span> İzleme listem</a>
     </header>
-    <section id="movie-list">
-        <h2>Popüler Filmler</h2>
-        <ul>
-            <li>
-                <img src="https://via.placeholder.com/150x220?text=Film+1" alt="Film 1">
-                <strong>Film 1</strong> - Aksiyon, 2023
-            </li>
-            <li>
-                <img src="https://via.placeholder.com/150x220?text=Film+2" alt="Film 2">
-                <strong>Film 2</strong> - Drama, 2022
-            </li>
-            <li>
-                <img src="https://via.placeholder.com/150x220?text=Film+3" alt="Film 3">
-                <strong>Film 3</strong> - Komedi, 2021
-            </li>
-        </ul>
-    </section>
-    <footer>
-        <p>© 2026 Filmizle Demo. Tüm hakları saklıdır.</p>
-    </footer>
+
+    <main id="top">
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-shade"></div>
+            <div class="hero-content">
+                <p class="eyebrow"><span></span> HAFTANIN SEÇKİSİ</p>
+                <h1 id="hero-title">Bazı yolculuklar<br>eve <em>götürmez.</em></h1>
+                <p class="hero-copy">Sınırların ötesinde, hafızalara kazınan bir macera. Bu hafta radarımıza takılanları keşfet.</p>
+                <div class="hero-meta"><span class="rating">★ 8.7</span><span>2024</span><span>Bilim kurgu</span><span>2 sa 18 dk</span></div>
+                <a class="primary-button" href="#filmler"><span>▶</span> Filmleri keşfet</a>
+            </div>
+            <div class="hero-caption">EDITÖRÜN SEÇİMİ <span>01 / 04</span></div>
+        </section>
+
+        <section class="catalog section-wrap" id="filmler">
+            <div class="section-heading"><div><p class="eyebrow">İZLEME LİSTESİNE EKLE</p><h2>Bu akşam <em>ne izlesek?</em></h2></div><label class="search-box"><span aria-hidden="true">⌕</span><input id="movie-search" type="search" placeholder="Film ara..." aria-label="Filmlerde ara"></label></div>
+            <div class="filters" role="group" aria-label="Tür filtresi"><button class="filter active" data-filter="all">Tümü</button><button class="filter" data-filter="dram">Dram</button><button class="filter" data-filter="bilim kurgu">Bilim kurgu</button><button class="filter" data-filter="gerilim">Gerilim</button><button class="filter" data-filter="macera">Macera</button></div>
+            <div class="movie-grid" id="movie-grid">
+                <article class="movie-card" data-genre="dram" data-title="past lives geçmiş hayatlar"><a class="poster poster-one" href="#filmler" aria-label="Geçmiş Hayatlar detayları"><span class="poster-tag">ÖNE ÇIKAN</span><span class="poster-play">▶</span></a><div class="movie-info"><div><h3>Geçmiş Hayatlar</h3><p>Dram · Romantik</p></div><span class="movie-rating">★ 8.1</span></div><p class="movie-year">2023 <span>·</span> 1 sa 45 dk</p></article>
+                <article class="movie-card" data-genre="bilim kurgu" data-title="dune part two dune çöl gezegeni"><a class="poster poster-two" href="#filmler" aria-label="Dune: Çöl Gezegeni Bölüm İki detayları"><span class="poster-play">▶</span></a><div class="movie-info"><div><h3>Dune: Çöl Gezegeni</h3><p>Bilim kurgu · Macera</p></div><span class="movie-rating">★ 8.6</span></div><p class="movie-year">2024 <span>·</span> 2 sa 46 dk</p></article>
+                <article class="movie-card" data-genre="gerilim" data-title="anatomy of a fall düşüşün anatomisi"><a class="poster poster-three" href="#filmler" aria-label="Düşüşün Anatomisi detayları"><span class="poster-play">▶</span></a><div class="movie-info"><div><h3>Düşüşün Anatomisi</h3><p>Gerilim · Gizem</p></div><span class="movie-rating">★ 7.7</span></div><p class="movie-year">2023 <span>·</span> 2 sa 31 dk</p></article>
+                <article class="movie-card" data-genre="macera" data-title="poor things zavallılar"><a class="poster poster-four" href="#filmler" aria-label="Zavallılar detayları"><span class="poster-play">▶</span></a><div class="movie-info"><div><h3>Zavallılar</h3><p>Macera · Fantastik</p></div><span class="movie-rating">★ 8.0</span></div><p class="movie-year">2023 <span>·</span> 2 sa 21 dk</p></article>
+            </div>
+            <p class="empty-state" id="empty-state" hidden>Aramana uygun bir film bulamadık. Başka bir şey dene.</p>
+        </section>
+        <section class="trend-banner section-wrap" id="trendler"><div><p class="eyebrow">SİNEMA GÜNDEMİ</p><h2>İyi filmler, güzel <em>sohbetler</em> başlatır.</h2></div><a href="#filmler">Seçkiye göz at <span>↗</span></a></section>
+    </main>
+    <footer class="site-footer"><a class="brand" href="#top"><span class="brand-mark">F</span>filmizle<span class="brand-dot">.</span></a><p>Film gecelerinin yeni adresi.</p><span>© 2026 Filmizle</span></footer>
+    <script src="js/app.js" defer></script>
 </body>
 </html>
